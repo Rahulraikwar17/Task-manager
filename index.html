@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Task-Manager</title>
+    <link rel="stylesheet" href="style.css" />
+    <link
+      href="https://cdn.jsdelivr.net/npm/remixicon@4.9.0/fonts/remixicon.css"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <header>
+      <nav>
+        <div class="logo">Task-Manager</div>
+        <div class="theme"><i class="ri-moon-fill"></i></div>
+      </nav>
+    </header>
+    <main>
+      <div id="create-task">
+        <section class="task-form-card">
+          <h2 class="form-title">📝 Add New Task</h2>
+          <form>
+            <div class="input-group">
+              <label>Task Title</label>
+
+              <input
+                type="text"
+                id="title-text"
+                placeholder="Enter task title..."
+                required
+              />
+            </div>
+            <div class="row">
+              <div class="input-group">
+                <label>Category</label>
+
+                <select id="category">
+                  <option>📚 Study</option>
+                  <option>💼 Work</option>
+                  <option>🏠 Personal</option>
+                  <option>🛒 Shopping</option>
+                </select>
+              </div>
+              <div class="input-group">
+                <label>Priority</label>
+
+                <select id="priority">
+                  <option>🟢 Low</option>
+                  <option>🟡 Medium</option>
+                  <option>🔴 High</option>
+                </select>
+              </div>
+            </div>
+            <button class="add-btn">+ Add Task</button>
+          </form>
+        </section>
+      </div>
+
+      <div class="tasks">
+        <!-- <div class="task">
+          <h1 class="title">creating sdsadadad asd web-designfgdgssdfsfddsfdddddfsfsfsfdfsdsfsf</h1>
+          <div class="cate_prio">
+            <span class="category">work</span>
+            <span class="priority">hard</span>
+          </div>
+          <div class="status"><i class="ri-hourglass-line"></i> Pending</div>
+          <div class="date">18/06/2026</div>
+          <div class="buttons">
+            <button class="edit"><i class="ri-pencil-fill"></i></button>
+            <button class="tick"><i class="ri-check-line"></i></button>
+            <button class="delete"><i class="ri-delete-bin-line"></i></button>
+          </div>
+        </div> -->
+      </div>
+
+      <div class="dom-concepts">
+        <h1>Dom Concepts Showcase</h1>
+        <div class="concepts">
+          <div class="event-propagation">
+            <h1>Event Propagation</h1>
+            <div class="grandparent">
+              Father
+              <div class="parent">
+                Parent
+                <div class="child">click me!</div>
+              </div>
+            </div>
+            <div class="try">
+              click on the child element and check the console.
+            </div>
+          </div>
+          <div class="browser-rendering-pipeline">
+            <h1>Browser Rendering Pipeline</h1>
+            <div class="pipeline">
+              <div class="html_"><i class="ri-html5-fill"></i>html</div>
+              <i class="ri-arrow-right-line aero"></i>
+              <div class="parsing_">
+                <i class="ri-code-box-fill"></i>parsing
+              </div>
+              <i class="ri-arrow-right-line aero"></i>
+              <div class="tokenization">
+                <i class="ri-microsoft-line"></i>tokenization
+              </div>
+              <i class="ri-arrow-right-line aero"></i>
+              <div class="dom-tree-cssom">
+                <i class="ri-node-tree"></i> dom tree + cssom
+              </div>
+              <i class="ri-arrow-right-line aero"></i>
+              <div class="render-tree">
+                <i class="ri-computer-line"></i>Render tree
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+   <footer>
+  <h3>Task Manager</h3>
+
+  <p>Built with ❤️ using HTML, CSS & JavaScript</p>
+
+  <div class="socials">
+    <a href="#"><i class="ri-github-fill"></i></a>
+    <a href="#"><i class="ri-linkedin-box-fill"></i></a>
+    <a href="#"><i class="ri-global-line"></i></a>
+  </div>
+
+  <small>© 2026 All Rights Reserved</small>
+</footer>
+    <script src="script.js"></script>
+  </body>
+</html>
