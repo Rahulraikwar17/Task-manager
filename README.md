@@ -1,135 +1,180 @@
-Parsing ?
+# Parsing
 
-Parsing is the process in which the browser reads HTML code and analyzes its structure to understand the content of the webpage.
+Parsing is the process in which the browser reads HTML code and analyzes its structure to understand the content of a webpage.
 
-Example:
+### Example
 
+```html
 <h1>Hello World</h1>
+```
 
-The browser reads this code and understands that there is an <h1> element that containing the text "Hello World".
+The browser reads this code and understands that there is an `<h1>` element containing the text **"Hello World"**.
 
-tokenization ?
+---
 
-Tokenization is the process of breaking HTML code into small meaningful pieces called tokens.
+# Tokenization
 
-Example:
+Tokenization is the process of breaking HTML code into small meaningful pieces called **tokens**.
 
+### Example
+
+```html
 <h1>Hello World</h1>
+```
 
-convert into tokens:
+It is converted into the following tokens:
 
-1. <h1>
-2. Hello
-3. </h1>
+1. `<h1>`
+2. `Hello World`
+3. `</h1>`
 
-Dom Tree ?
+---
 
-The DOM (Document Object Model) Tree is a tree-like representation of all HTML elements created by the browser after parsing & tokenization.
+# DOM Tree
 
-Example:
+The DOM (Document Object Model) Tree is a tree-like representation of all HTML elements created by the browser after parsing and tokenization.
 
+### Example
+
+```html
 <body>
   <h1>Hello</h1>
   <p>World</p>
 </body>
+```
 
+DOM Tree:
+
+```text
 body
-|\_***h1
-| |***hello
-|
-|\_***p
-|***world
+├── h1
+│   └── Hello
+└── p
+    └── World
+```
 
-CSSOM Tree:
+---
 
+# CSSOM Tree
+
+The CSSOM (CSS Object Model) Tree represents all CSS rules applied to the document.
+
+### Example
+
+```css
 h1 {
-color: red;
+  color: red;
 }
+```
 
-The browser stores information that every <h1> element should have a red color.
+The browser stores information indicating that every `<h1>` element should have a red color.
 
-Render Tree:
+---
+
+# Render Tree
 
 The Render Tree is formed by combining the DOM Tree and the CSSOM Tree.
 
 It contains only the elements that are visible on the screen.
 
-Example:
+### Example
 
+```html
 <div>Hello</div>
-<div style="display:none">Hidden</div>
+<div style="display: none;">Hidden</div>
+```
 
-The second <div> will not appear in the Render Tree because it is hidden.
+The second `<div>` will not appear in the Render Tree because it is hidden.
 
-Event Bubbling:
+---
 
-Event Bubbling is the process where an event starts from the target element and propagates upward through its ancestors.
+# Event Bubbling
 
-Order:
+Event Bubbling is the process in which an event starts from the target element and propagates upward through its ancestors.
 
+### Order
+
+```text
 Child
-⬆
+  ↑
 Parent
-⬆
+  ↑
 Grandparent
+```
 
-Example:
+### Example
 
+```javascript
 child.addEventListener("click", () => {
-console.log("Child");
+  console.log("Child");
 });
 
 parent.addEventListener("click", () => {
-console.log("Parent");
+  console.log("Parent");
 });
 
 grandparent.addEventListener("click", () => {
-console.log("Grandparent");
+  console.log("Grandparent");
 });
+```
 
-Output:
+### Output
 
+```text
 Child
 Parent
 Grandparent
+```
 
-Event Capturing:
+---
 
-Event Capturing is the opposite of bubbling. The event travels from the outermost element down to the target element.
+# Event Capturing
 
-Order:
+Event Capturing is the opposite of event bubbling. The event travels from the outermost element down to the target element.
 
+### Order
+
+```text
 Grandparent
-⬇
+   ↓
 Parent
-⬇
+   ↓
 Child
+```
 
-Example:
+### Example
 
+```javascript
 grandparent.addEventListener(
-"click",
-() => {
-console.log("Grandparent Capturing");
-},
-true
+  "click",
+  () => {
+    console.log("Grandparent Capturing");
+  },
+  true
 );
+```
 
-Event Delegation:
+---
 
-Event Delegation is a technique where a single event listener is attached to a parent element to handle events from its child elements.
+# Event Delegation
+
+Event Delegation is a technique in which a single event listener is attached to a parent element to handle events from its child elements.
 
 Instead of adding listeners to every button individually, one listener on the parent container handles all child interactions.
 
-Example:
+### Example
 
+```javascript
 tasks.addEventListener("click", (e) => {
-if (e.target.closest(".delete")) {
-console.log("Delete Task");
-}
+  if (e.target.closest(".delete")) {
+    console.log("Delete Task");
+  }
 });
-Advantages
-1.Better performance
-2.Uses less memory
-3.Works automatically for dynamically created elements
-4.Reduces duplicate code
+```
+
+### Advantages
+
+1. Better performance
+2. Uses less memory
+3. Works automatically for dynamically created elements
+4. Reduces duplicate code
